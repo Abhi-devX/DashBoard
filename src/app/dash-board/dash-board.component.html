@@ -1,0 +1,303 @@
+<div class="dashboard-container">
+  <!-- Animated Background -->
+  <div class="background-animation"></div>
+  
+  <!-- Professional Header -->
+  <header class="dashboard-header">
+    <div class="header-glow"></div>
+    <div class="header-content">
+      <div class="user-section">
+        <div class="user-avatar">
+          <div class="avatar-pulse"></div>
+          {{ currentUser?.name?.charAt(0) || 'U' }}
+        </div>
+        <div class="user-info">
+          <h1 class="welcome-title">Hello, {{ currentUser?.name }}! <span class="waving-hand">👋</span></h1>
+          <p class="welcome-subtitle">Society Management System - Accountant Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <div class="time-display">
+          <div class="time-icon">🕒</div>
+          <span class="current-time">{{ currentTime }}</span>
+        </div>
+        <button (click)="logout()" class="logout-btn">
+          <span class="logout-icon">🚪</span>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main" *ngIf="currentUser">
+    
+    <!-- Animated Loading State -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="loading-animation">
+        <div class="loading-circle"></div>
+        <div class="loading-circle"></div>
+        <div class="loading-circle"></div>
+      </div>
+      <p class="loading-text">Loading Dashboard Data...</p>
+    </div>
+
+    <!-- Bank Accounts Section -->
+    <section class="bank-section" *ngIf="bankData && !loading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">🏦</span>
+          Bank Accounts
+        </h2>
+        <div class="section-badge">{{ bankData.bankAccounts.length }} Accounts</div>
+      </div>
+      
+      <div class="bank-cards">
+        <div class="bank-card" *ngFor="let account of bankData.bankAccounts; let i = index" 
+             [style.animation-delay]="i * 0.1 + 's'">
+          <div class="card-glow"></div>
+          <div class="bank-header">
+            <div class="bank-logo" [class]="getBankClass(account.bankName)">
+              {{ getBankLogo(account.bankName) }}
+            </div>
+            <div class="bank-info">
+              <h3 class="bank-name">{{ account.bankName }}</h3>
+              <p class="account-number">{{ getMaskedAccountNumber(account.accountNumber) }}</p>
+              <span class="account-type">{{ account.accountType }}</span>
+            </div>
+          </div>
+          
+          <div class="bank-details">
+            <div class="balance-section">
+              <p class="balance-label">Current Balance</p>
+              <p class="balance-amount">{{ formatCurrency(account.balance) }}</p>
+              <div class="balance-trend">
+                <span class="trend-icon">📈</span>
+                <span class="trend-text">Active</span>
+              </div>
+            </div>
+            
+            <div class="account-meta">
+              <div class="meta-item">
+                <span class="meta-label">Branch</span>
+                <span class="meta-value">{{ account.branch }}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">IFSC</span>
+                <span class="meta-value">{{ account.ifscCode }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Total Balance Card -->
+        <div class="bank-card total-balance-card" [style.animation-delay]="bankData.bankAccounts.length * 0.1 + 's'">
+          <div class="card-glow"></div>
+          <div class="bank-header">
+            <div class="bank-logo total-logo">💰</div>
+            <div class="bank-info">
+              <h3 class="bank-name">Total Balance</h3>
+              <p class="account-number">All Bank Accounts</p>
+            </div>
+          </div>
+          
+          <div class="bank-details">
+            <div class="balance-section total-balance">
+              <p class="balance-label">Combined Balance</p>
+              <p class="balance-amount">{{ formatCurrency(bankData.totalBalance) }}</p>
+              <div class="balance-growth">
+                <span class="growth-icon">💹</span>
+                <span class="growth-text">All Accounts</span>
+              </div>
+            </div>
+            
+            <div class="account-stats">
+              <div class="stat-item">
+                <span class="stat-number">{{ bankData.bankAccounts.length }}</span>
+                <span class="stat-label">Accounts</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">{{ getActiveAccounts() }}</span>
+                <span class="stat-label">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Cards -->
+    <section class="overview-section" *ngIf="societyData && !loading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">📊</span>
+          Society Overview
+        </h2>
+      </div>
+      
+      <div class="overview-cards">
+        <div class="overview-card total-flats" [style.animation-delay]="'0.1s'">
+          <div class="card-sparkle"></div>
+          <div class="card-content">
+            <div class="card-icon">🏠</div>
+            <div class="card-stats">
+              <h3 class="card-title">Total Flats</h3>
+              <p class="card-number">{{ getTotalFlats() }}</p>
+              <p class="card-subtitle">Registered Units</p>
+            </div>
+            <div class="card-badge success">Active</div>
+          </div>
+        </div>
+        
+        <div class="overview-card total-collected" [style.animation-delay]="'0.2s'">
+          <div class="card-sparkle"></div>
+          <div class="card-content">
+            <div class="card-icon">💰</div>
+            <div class="card-stats">
+              <h3 class="card-title">Total Collected</h3>
+              <p class="card-number">{{ formatCurrency(societyData.overview.totalMaintenanceCollected) }}</p>
+              <p class="card-subtitle">Maintenance Collected</p>
+            </div>
+            <div class="card-badge success">{{ societyData.overview.collectionRate }}% Rate</div>
+          </div>
+        </div>
+        
+        <div class="overview-card total-due" [style.animation-delay]="'0.3s'">
+          <div class="card-sparkle"></div>
+          <div class="card-content">
+            <div class="card-icon">📈</div>
+            <div class="card-stats">
+              <h3 class="card-title">Total Due</h3>
+              <p class="card-number">{{ formatCurrency(societyData.overview.totalMaintenanceDue) }}</p>
+              <p class="card-subtitle">Pending Maintenance</p>
+            </div>
+            <div class="card-badge warning">Pending</div>
+          </div>
+        </div>
+        
+        <div class="overview-card pending-payments" [style.animation-delay]="'0.4s'">
+          <div class="card-sparkle"></div>
+          <div class="card-content">
+            <div class="card-icon">⏰</div>
+            <div class="card-stats">
+              <h3 class="card-title">Pending Payments</h3>
+              <p class="card-number">{{ getPendingPayments() }}</p>
+              <p class="card-subtitle">Awaiting Collection</p>
+            </div>
+            <div class="card-badge danger">Action Needed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section" *ngIf="societyData && !loading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">📈</span>
+          Analytics & Reports
+        </h2>
+      </div>
+      
+      <div class="charts-grid">
+        <div class="chart-card" [style.animation-delay]="'0.1s'">
+          <div class="chart-header">
+            <h3 class="chart-title">Maintenance Payment Status</h3>
+            <div class="chart-actions">
+              <button class="chart-btn">📊</button>
+              <button class="chart-btn">⤢</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas #maintenanceChart></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" *ngIf="societyData.wings && societyData.wings.length > 0" [style.animation-delay]="'0.2s'">
+          <div class="chart-header">
+            <h3 class="chart-title">Collection Rate by Wing</h3>
+            <div class="chart-actions">
+              <button class="chart-btn">📊</button>
+              <button class="chart-btn">⤢</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas #wingChart></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" *ngIf="societyData.expenses && societyData.expenses.length > 0" [style.animation-delay]="'0.3s'">
+          <div class="chart-header">
+            <h3 class="chart-title">Monthly Expenses Breakdown</h3>
+            <div class="chart-actions">
+              <button class="chart-btn">📊</button>
+              <button class="chart-btn">⤢</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas #expenseChart></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maintenance Dues Table -->
+    <section class="maintenance-section" *ngIf="societyData && societyData.maintenanceDues && societyData.maintenanceDues.length > 0 && !loading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">📋</span>
+          Maintenance Dues - October 2024
+        </h2>
+        <div class="section-actions">
+          <button class="action-btn export-btn">
+            <span class="btn-icon">📤</span>
+            Export
+          </button>
+          <button class="action-btn filter-btn">
+            <span class="btn-icon">🔍</span>
+            Filter
+          </button>
+        </div>
+      </div>
+      
+      <div class="table-container">
+        <table class="maintenance-table">
+          <thead>
+            <tr>
+              <th>Wing</th>
+              <th>Flat No.</th>
+              <th>Owner Name</th>
+              <th>Due Amount</th>
+              <th>Paid Amount</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Due Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let due of societyData.maintenanceDues; let i = index" 
+                [style.animation-delay]="i * 0.05 + 's'">
+              <td>
+                <span class="wing-badge">{{ due.wing }}</span>
+              </td>
+              <td class="flat-number">{{ due.flatNumber }}</td>
+              <td class="owner-name">{{ due.ownerName }}</td>
+              <td class="amount due-amount">{{ formatCurrency(due.dueAmount) }}</td>
+              <td class="amount paid-amount">{{ formatCurrency(due.paidAmount) }}</td>
+              <td class="amount balance-amount">{{ formatCurrency(due.dueAmount - due.paidAmount) }}</td>
+              <td>
+                <span class="status-badge" [class]="getStatusBadgeClass(due.status)">
+                  <span class="status-dot"></span>
+                  {{ due.status }}
+                </span>
+              </td>
+              <td class="due-date">{{ due.dueDate }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>

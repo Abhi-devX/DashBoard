@@ -1,0 +1,116 @@
+{
+  "budgetData": {
+    "overview": {
+      "totalBudget": 1000000,
+      "totalActual": 875000,
+      "remainingBudget": 125000,
+      "utilizationPercentage": 87.5
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "Project Alpha",
+        "category": "Development",
+        "allocatedBudget": 300000,
+        "actualSpent": 285000,
+        "remaining": 15000,
+        "utilization": 95.0,
+        "startDate": "2024-01-15",
+        "endDate": "2024-06-30",
+        "status": "In Progress"
+      },
+      {
+        "id": 2,
+        "name": "Project Beta",
+        "category": "Marketing",
+        "allocatedBudget": 200000,
+        "actualSpent": 175000,
+        "remaining": 25000,
+        "utilization": 87.5,
+        "startDate": "2024-02-01",
+        "endDate": "2024-08-31",
+        "status": "In Progress"
+      },
+      {
+        "id": 3,
+        "name": "Tech Conference 2024",
+        "category": "Events",
+        "allocatedBudget": 150000,
+        "actualSpent": 120000,
+        "remaining": 30000,
+        "utilization": 80.0,
+        "startDate": "2024-03-01",
+        "endDate": "2024-05-15",
+        "status": "Completed"
+      },
+      {
+        "id": 4,
+        "name": "Product Launch",
+        "category": "Marketing",
+        "allocatedBudget": 250000,
+        "actualSpent": 195000,
+        "remaining": 55000,
+        "utilization": 78.0,
+        "startDate": "2024-04-01",
+        "endDate": "2024-09-30",
+        "status": "In Progress"
+      },
+      {
+        "id": 5,
+        "name": "Team Building",
+        "category": "HR",
+        "allocatedBudget": 50000,
+        "actualSpent": 45000,
+        "remaining": 5000,
+        "utilization": 90.0,
+        "startDate": "2024-01-10",
+        "endDate": "2024-01-12",
+        "status": "Completed"
+      },
+      {
+        "id": 6,
+        "name": "Infrastructure Upgrade",
+        "category": "IT",
+        "allocatedBudget": 100000,
+        "actualSpent": 85000,
+        "remaining": 15000,
+        "utilization": 85.0,
+        "startDate": "2024-03-15",
+        "endDate": "2024-07-31",
+        "status": "In Progress"
+      }
+    ],
+    "categories": [
+      {
+        "name": "Development",
+        "allocatedBudget": 300000,
+        "actualSpent": 285000,
+        "utilization": 95.0
+      },
+      {
+        "name": "Marketing",
+        "allocatedBudget": 450000,
+        "actualSpent": 370000,
+        "utilization": 82.2
+      },
+      {
+        "name": "Events",
+        "allocatedBudget": 150000,
+        "actualSpent": 120000,
+        "utilization": 80.0
+      },
+      {
+        "name": "HR",
+        "allocatedBudget": 50000,
+        "actualSpent": 45000,
+        "utilization": 90.0
+      },
+      {
+        "name": "IT",
+        "allocatedBudget": 100000,
+        "actualSpent": 85000,
+        "utilization": 85.0
+      }
+    ]
+  }
+}
