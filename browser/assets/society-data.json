@@ -1,0 +1,136 @@
+{
+  "societyData": {
+    "overview": {
+      "totalMaintenanceCollected": 1250000,
+      "totalMaintenanceDue": 185000,
+      "collectionRate": 87.1,
+      "pendingPayments": 42
+    },
+    "maintenanceDues": [
+      {
+        "id": 1,
+        "wing": "A",
+        "flatNumber": "101",
+        "ownerName": "Raj Sharma",
+        "month": "October 2024",
+        "dueAmount": 4500,
+        "paidAmount": 4500,
+        "status": "Paid",
+        "dueDate": "2024-10-05",
+        "contact": "9876543210"
+      },
+      {
+        "id": 2,
+        "wing": "B",
+        "flatNumber": "205",
+        "ownerName": "Priya Patel",
+        "month": "October 2024",
+        "dueAmount": 5200,
+        "paidAmount": 0,
+        "status": "Pending",
+        "dueDate": "2024-10-05",
+        "contact": "9876543211"
+      },
+      {
+        "id": 3,
+        "wing": "A",
+        "flatNumber": "304",
+        "ownerName": "Amit Verma",
+        "month": "October 2024",
+        "dueAmount": 4800,
+        "paidAmount": 4800,
+        "status": "Paid",
+        "dueDate": "2024-10-05",
+        "contact": "9876543212"
+      },
+      {
+        "id": 4,
+        "wing": "C",
+        "flatNumber": "102",
+        "ownerName": "Sneha Reddy",
+        "month": "October 2024",
+        "dueAmount": 5000,
+        "paidAmount": 2500,
+        "status": "Partial",
+        "dueDate": "2024-10-05",
+        "contact": "9876543213"
+      },
+      {
+        "id": 5,
+        "wing": "B",
+        "flatNumber": "401",
+        "ownerName": "Vikram Singh",
+        "month": "October 2024",
+        "dueAmount": 5500,
+        "paidAmount": 0,
+        "status": "Overdue",
+        "dueDate": "2024-09-05",
+        "contact": "9876543214"
+      },
+      {
+        "id": 6,
+        "wing": "A",
+        "flatNumber": "201",
+        "ownerName": "Neha Gupta",
+        "month": "October 2024",
+        "dueAmount": 4600,
+        "paidAmount": 4600,
+        "status": "Paid",
+        "dueDate": "2024-10-05",
+        "contact": "9876543215"
+      }
+    ],
+    "expenses": [
+      {
+        "category": "Staff Salary",
+        "amount": 85000,
+        "month": "September 2024",
+        "status": "Paid"
+      },
+      {
+        "category": "Electricity Bill",
+        "amount": 45000,
+        "month": "September 2024",
+        "status": "Paid"
+      },
+      {
+        "category": "Water Bill",
+        "amount": 15000,
+        "month": "September 2024",
+        "status": "Pending"
+      },
+      {
+        "category": "Maintenance",
+        "amount": 35000,
+        "month": "September 2024",
+        "status": "Paid"
+      },
+      {
+        "category": "Security",
+        "amount": 20000,
+        "month": "September 2024",
+        "status": "Paid"
+      }
+    ],
+    "wings": [
+      {
+        "name": "Wing A",
+        "totalFlats": 24,
+        "maintenanceDue": 65000,
+        "collectionRate": 92.5
+      },
+      {
+        "name": "Wing B",
+        "totalFlats": 24,
+        "maintenanceDue": 75000,
+        "collectionRate": 85.3
+      },
+      {
+        "name": "Wing C",
+        "totalFlats": 24,
+        "maintenanceDue": 45000,
+        "collectionRate": 83.7
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "bankAccounts": [
+    {
+      "id": 1,
+      "bankName": "Kotak Mahindra Bank",
+      "accountNumber": "9812764532107896",
+      "accountType": "Current Account",
+      "balance": 2456789,
+      "branch": "Andheri West, Mumbai",
+      "ifscCode": "KKBK0000263",
+      "lastUpdated": "2024-10-04T18:30:00Z"
+    },
+    {
+      "id": 2,
+      "bankName": "Bank of Maharashtra",
+      "accountNumber": "7645123890654321",
+      "accountType": "Savings Account",
+      "balance": 1876543,
+      "branch": "Pune Main Branch",
+      "ifscCode": "MAHB0000123",
+      "lastUpdated": "2024-10-04T18:30:00Z"
+    }
+  ],
+  "totalBalance": 9333332
+}
